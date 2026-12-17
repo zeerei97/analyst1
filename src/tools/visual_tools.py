@@ -41,4 +41,12 @@ def save_dataset_upload(filename: str, content: bytes) -> Path:
     destination = DATA_DIR / f"{safe_stem}_{uuid.uuid4().hex[:8]}.csv"
     destination.write_bytes(content)
     return destination
-    
+
+def list_data_files() -> list[Path]:
+    if not DATA_DIR.is_dir():
+        return []
+    return sorted(
+        (path for path in DATA_DIR.iterdir()
+        if path.is_file() and path.suffix.lower() == ".csv"), key=lambda path: path.name.casefold(),
+    )
+
